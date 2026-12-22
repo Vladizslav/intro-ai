@@ -14,6 +14,21 @@ import urllib.request
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+
+
+def load_env(path):
+    """Читает .env (KEY=VALUE), не переопределяя уже заданные переменные."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+
+
+load_env(BASE_DIR / ".env")
+
 BASE_URL = os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
 API_KEY = os.getenv("LLM_API_KEY", "ollama")
 MODEL = os.getenv("LLM_MODEL", "gemma3:4b")
@@ -77,7 +92,7 @@ def run_task1():
             ]
         score[name] = correct
     lines += ["## Итог", "", "| Версия | Верно определена тональность |", "| --- | --- |"]
-    lines += [f"| {name} | {correct} из {len(reviews)} |" for name, correct in score.items()]
+    lines += [f"| {name} | {score[name]} из {len(reviews)} |" for name in versions]
     return "\n".join(lines) + "\n"
 
 
