@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #eef2f1;
+  color: #1c2b29;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header { display: flex; align-items: center; gap: 12px; }
+h1 { flex: 1; margin: 0; font-size: 1.4rem; }
+
+#chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #cbd5d3;
+  border-radius: 10px;
+}
+#chat:empty::before { content: "Сообщений пока нет"; margin: auto; color: #5f6f6c; }
+
+.message {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.user { align-self: flex-end; background: #0f766e; color: #fff; }
+.llm { align-self: flex-start; background: #e2e8e7; }
+.pending { color: #5f6f6c; }
+.error { align-self: flex-start; background: #fee2e2; color: #991b1b; }
+
+form { display: flex; gap: 8px; }
+input { flex: 1; min-width: 0; padding: 10px; border: 1px solid #94a3a0; border-radius: 10px; font: inherit; }
+
+button { padding: 8px 16px; border: 0; border-radius: 10px; background: #0f766e; color: #fff; font: inherit; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+.secondary { background: #dbe3e1; color: #1c2b29; }

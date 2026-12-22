@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интеллектуальный помощник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Интеллектуальный помощник</h1>
+      <button id="clear" type="button" class="secondary">Очистить историю</button>
+    </header>
+
+    <details>
+      <summary>Параметры модели</summary>
+      <label>
+        Температура: <output id="temperature-value">0.7</output>
+        <input id="temperature" type="range" min="0" max="1" step="0.1" value="0.7">
+      </label>
+      <label>
+        Максимальная длина ответа, токенов
+        <input id="max-tokens" type="number" min="16" max="4096" step="1" value="512">
+      </label>
+    </details>
+
+    <section id="chat" aria-live="polite" aria-label="История чата"></section>
+
+    <form id="form">
+      <textarea id="question" rows="2" maxlength="4000" placeholder="Введите вопрос…" aria-label="Вопрос" required></textarea>
+      <button id="send" type="submit">Отправить</button>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

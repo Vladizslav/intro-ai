@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Чат с языковой моделью</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="" width="40" height="40">
+      <h1>Чат с языковой моделью</h1>
+      <button id="clear" type="button" class="secondary">Очистить</button>
+    </header>
+
+    <section id="chat" aria-live="polite" aria-label="История чата">
+      {%- for entry in chat_history -%}
+      <div class="message user">{{ entry.user_message }}</div>
+      <div class="message llm">{{ entry.llm_reply }}</div>
+      {%- endfor -%}
+    </section>
+
+    <form id="form" autocomplete="off">
+      <input id="message" type="text" maxlength="{{ max_length }}" placeholder="Введите сообщение…" aria-label="Сообщение" required autofocus>
+      <button id="send" type="submit">Отправить</button>
+    </form>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

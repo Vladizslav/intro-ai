@@ -1,0 +1,10 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+instance/
+node_modules/
+diabetes.csv
+.DS_Store
