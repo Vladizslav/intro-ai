@@ -27,11 +27,8 @@ ollama pull gemma3:4b      # один раз, около 3,3 ГБ; в друго
 
 ## Работа 4. Промпты
 
-- `task1_prompts.json` — три версии промпта для анализа отзывов: тональность, преимущества, недостатки. Лучшая — `v3`.
-- `task1_reviews.json` — проверочные отзывы (придуманы для теста).
-- `task1_results.md` — ответы ChatGPT на проверочные отзывы.
-- `task2_prompts.json` — цепочка «факты → заголовок → описание» с параметрами температуры и длины.
-- `task2_results.md` — результаты задания 2: ответы DeepSeek Harness в веб-чате (YandexGPT Playground вернул `403 Forbidden`).
+- `task1_prompts.json` — промпты для анализа отзывов (ChatGPT): три версии, лучшая — `v3`.
+- `task2_results.md` — результаты цепочки «факты → заголовок → описание»: ответы DeepSeek Harness в веб-чате (YandexGPT Playground вернул `403 Forbidden`).
 
 ## Работа 5. Веб-помощник (HTML + JavaScript)
 
