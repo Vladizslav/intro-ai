@@ -2,7 +2,7 @@
 
 Сервис: ChatGPT, веб-чат. Сбор ответов: 23.12.2026.
 
-Параметры `temperature` и `max_tokens` из `task1_prompts.json` в веб-чате не задавались: они сохранены для API-запуска через `run_prompts.py`.
+Параметры `temperature` и `max_tokens` из `task1_prompts.json` в веб-чате не задавались.
 
 ## v1. Определение тональности
 

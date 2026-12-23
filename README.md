@@ -16,7 +16,7 @@
 
 ## Языковая модель
 
-Код работ 4–7 рассчитан на API в формате OpenAI. По умолчанию это локальная [Ollama](https://ollama.com/download):
+Код работ 5–7 рассчитан на API в формате OpenAI. По умолчанию это локальная [Ollama](https://ollama.com/download):
 
 ```bash
 ollama serve               # если Ollama ещё не запущена; оставьте окно открытым
@@ -27,17 +27,11 @@ ollama pull gemma3:4b      # один раз, около 3,3 ГБ; в друго
 
 ## Работа 4. Промпты
 
-- `task1_prompts.json` — три версии промпта для анализа отзывов: тональность, преимущества, недостатки. Лучшая — `v3`, разбор в [lab4/README.md](lab4/README.md).
+- `task1_prompts.json` — три версии промпта для анализа отзывов: тональность, преимущества, недостатки. Лучшая — `v3`.
 - `task1_reviews.json` — проверочные отзывы (придуманы для теста).
+- `task1_results.md` — ответы ChatGPT на проверочные отзывы.
 - `task2_prompts.json` — цепочка «факты → заголовок → описание» с параметрами температуры и длины.
-- `run_prompts.py` — запускает промпты и сохраняет ответы в `task1_results.md` и `task2_results.md`.
-
-Ответы задания 1 в репозитории собраны вручную в веб-чате ChatGPT, задания 2 — в веб-чате DeepSeek Harness (`deepseek-flash`); YandexGPT Playground вернул `403 Forbidden`, API-параметры вручную не задавались. Запуск `run_prompts.py` перезаписывает оба файла результатов ответами модели из `.env`.
-
-```bash
-cd lab4
-python run_prompts.py
-```
+- `task2_results.md` — результаты задания 2: ответы DeepSeek Harness в веб-чате (YandexGPT Playground вернул `403 Forbidden`).
 
 ## Работа 5. Веб-помощник (HTML + JavaScript)
 
